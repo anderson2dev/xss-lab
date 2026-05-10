@@ -1,14 +1,26 @@
 <?php
+
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
+
+session_start();
+
 // routing primitivo
-$controller = isset($_GET['c']) ? $_GET['c'] : 'auth';
-$action = isset($_GET['a']) ? $_GET['a'] : 'index';
+$controller = isset($_GET['c'])
+    ? $_GET['c']
+    : 'auth';
 
-require_once "controllers/" . $controller . "-" ."controller.php";
+$action = isset($_GET['a'])
+    ? $_GET['a']
+    : 'index';
 
-// nome da função estilo antigo
+require_once
+    "controllers/" .
+    $controller .
+    "-controller.php";
+
+// nome da função
 $function = $action . "Action";
 
-// chama diretamente (sem validação 😈)
+// executa action
 $function();

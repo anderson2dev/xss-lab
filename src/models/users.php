@@ -10,7 +10,6 @@ class User {
 
     $data['id'] = uniqid();
 
-    // ❌ hash fraco proposital (ou nenhum)
     $data['password'] = $data['password'];
 
     $users[] = $data;
@@ -21,4 +20,6 @@ class User {
     public function all() {
         return readData($this->file);
     }
+
+     
 }

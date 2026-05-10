@@ -1,5 +1,4 @@
 <?php
-session_start();
 
 require_once "models/users.php";
 
@@ -35,3 +34,4 @@ function requireAuth() {
 function currentUser() {
     return $_SESSION['user'];
 }
+

@@ -25,6 +25,12 @@
   <input name="password" type="password" placeholder="Senha" class="w-full p-2 text-black mb-2">
 
   <button class="bg-blue-500 px-4 py-2">Entrar</button>
+  <a
+    href="index.php?c=auth&a=register"
+    class="block mt-4 text-blue-400"
+>
+    Criar conta
+</a>
 </form>
 
 </div>
