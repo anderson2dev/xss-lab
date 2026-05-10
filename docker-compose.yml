@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+
+  vulnerable-app:
+    build:
+      context: ./vulnerable-application
+    container_name: vulnerable-app
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./vulnerable-application/src:/src
+
+    networks:
+      - xss-lab-network
+
+  attacker-app:
+    build:
+      context: ./attacker-application
+    container_name: attacker-app
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ./attacker-application/src:/src
+
+    networks:
+      - xss-lab-network
+
+networks:
+  xss-lab-network:
+    driver: bridge

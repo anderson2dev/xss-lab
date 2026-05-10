@@ -8,7 +8,7 @@ session_start();
 // routing primitivo
 $controller = isset($_GET['c'])
     ? $_GET['c']
-    : 'auth';
+    : 'thread';
 
 $action = isset($_GET['a'])
     ? $_GET['a']
