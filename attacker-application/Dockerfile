@@ -1,7 +1,13 @@
-FROM node
-COPY ./src .
-COPY ./packge.json .
-COPY ./package-lock.json .
+FROM node:18
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY ./src ./src
 
 EXPOSE 3000
-CMD ["node", "src/stealer.js"]
+
+CMD ["node", "./src/stealer.js"]

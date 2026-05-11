@@ -5,3 +5,7 @@ how to run it:
 ```bash
 php -S localhost:8000 -t src
 ```
+
+```
+docker-compose up --build --force-recreated
+```

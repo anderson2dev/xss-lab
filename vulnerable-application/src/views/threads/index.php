@@ -291,15 +291,7 @@
             <!-- CONTENT -->
             <div class="p-6">
 
-                <!-- GOOGLE -->
-                <button class="w-full border rounded flex items-center justify-center gap-3 py-3 hover:bg-gray-50">
-                    <img src="https://www.google.com/favicon.ico" class="w-5 h-5">
-
-                    <span class="font-medium">
-                        Entrar com o Google
-                    </span>
-                </button>
-
+               
                 <div class="my-6 border-t"></div>
 
                 <!-- FORM -->
@@ -355,7 +347,7 @@
                     <button onclick="
                         closeLoginModal();
                         openRegisterModal();
-                    " class="text-blue-600 font-semibold">
+                    "class="text-blue-600 font-semibold">
                         Criar conta
                     </button>
 

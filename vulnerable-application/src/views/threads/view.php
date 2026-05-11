@@ -271,119 +271,292 @@
 
     </div>
 
-</body>
-<!-- REGISTER MODAL -->
-<div id="registerModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50">
 
-    <div class="bg-white w-[520px] rounded shadow-2xl overflow-hidden">
+    <!-- REGISTER MODAL -->
+    <div id="registerModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50">
 
-        <!-- HEADER -->
-        <div class="flex justify-between items-center px-6 py-4 border-b">
+        <div class="bg-white w-[520px] rounded shadow-2xl overflow-hidden">
 
-            <h2 class="text-2xl font-bold">
-                Cadastre-se
-            </h2>
+            <!-- HEADER -->
+            <div class="flex justify-between items-center px-6 py-4 border-b">
 
-            <button onclick="closeRegisterModal()" class="text-2xl text-gray-500 hover:text-black">
-                ×
-            </button>
+                <h2 class="text-2xl font-bold">
+                    Cadastre-se
+                </h2>
 
-        </div>
-
-        <!-- CONTENT -->
-        <div class="p-6">
-
-            <!-- GOOGLE -->
-            <button class="w-full border rounded flex items-center justify-center gap-3 py-3 hover:bg-gray-50">
-                <img src="https://www.google.com/favicon.ico" class="w-5 h-5">
-
-                <span class="font-medium">
-                    Entrar com Google
-                </span>
-            </button>
-
-            <div class="my-6 border-t"></div>
-
-            <!-- FORM -->
-            <form method="POST" action="index.php?c=auth&a=doRegister">
-
-                <!-- NAME -->
-                <div class="mb-4">
-
-                    <label class="block text-sm font-bold mb-2">
-                        Nome
-                    </label>
-
-                    <input type="text" name="name" required class="w-full border rounded px-4 py-3">
-
-                </div>
-
-                <!-- EMAIL -->
-                <div class="mb-4">
-
-                    <label class="block text-sm font-bold mb-2">
-                        Email
-                    </label>
-
-                    <input type="email" name="email" required class="w-full border rounded px-4 py-3">
-
-                </div>
-
-                <!-- AGE -->
-                <div class="mb-4">
-
-                    <label class="block text-sm font-bold mb-2">
-                        Idade
-                    </label>
-
-                    <input type="number" name="age" required class="w-full border rounded px-4 py-3">
-
-                </div>
-
-                <!-- PHOTO -->
-                <div class="mb-4">
-
-                    <label class="block text-sm font-bold mb-2">
-                        URL da Foto
-                    </label>
-
-                    <input type="text" name="photo" placeholder="https://..." class="w-full border rounded px-4 py-3">
-
-                </div>
-
-                <!-- PASSWORD -->
-                <div class="mb-4">
-
-                    <label class="block text-sm font-bold mb-2">
-                        Senha
-                    </label>
-
-                    <input type="password" name="password" required class="w-full border rounded px-4 py-3">
-
-                </div>
-
-                <!-- TERMS -->
-                <div class="mb-6 flex items-start gap-3">
-
-                    <input type="checkbox" required class="mt-1">
-
-                    <div class="text-sm text-gray-600">
-                        Eu concordo com os Termos de Uso
-                    </div>
-
-                </div>
-
-                <!-- SUBMIT -->
-                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded font-semibold">
-                    Criar Conta
+                <button onclick="closeRegisterModal()" class="text-2xl text-gray-500 hover:text-black">
+                    ×
                 </button>
 
-            </form>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="p-6">
+
+
+
+                <!-- FORM -->
+                <form method="POST" action="index.php?c=auth&a=doRegister">
+
+                    <!-- NAME -->
+                    <div class="mb-4">
+
+                        <label class="block text-sm font-bold mb-2">
+                            Nome
+                        </label>
+
+                        <input type="text" name="name" required class="w-full border rounded px-4 py-3">
+
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="mb-4">
+
+                        <label class="block text-sm font-bold mb-2">
+                            Email
+                        </label>
+
+                        <input type="email" name="email" required class="w-full border rounded px-4 py-3">
+
+                    </div>
+
+                    <!-- AGE -->
+                    <div class="mb-4">
+
+                        <label class="block text-sm font-bold mb-2">
+                            Idade
+                        </label>
+
+                        <input type="number" name="age" required class="w-full border rounded px-4 py-3">
+
+                    </div>
+
+                    <!-- PHOTO -->
+                    <div class="mb-4">
+
+                        <label class="block text-sm font-bold mb-2">
+                            URL da Foto
+                        </label>
+
+                        <input type="text" name="photo" placeholder="https://..."
+                            class="w-full border rounded px-4 py-3">
+
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="mb-4">
+
+                        <label class="block text-sm font-bold mb-2">
+                            Senha
+                        </label>
+
+                        <input type="password" name="password" required class="w-full border rounded px-4 py-3">
+
+                    </div>
+
+                    <!-- TERMS -->
+                    <div class="mb-6 flex items-start gap-3">
+
+                        <input type="checkbox" required class="mt-1">
+
+                        <div class="text-sm text-gray-600">
+                            Eu concordo com os Termos de Uso
+                        </div>
+
+                    </div>
+
+                    <!-- SUBMIT -->
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded font-semibold">
+                        Criar Conta
+                    </button>
+
+                </form>
+
+            </div>
 
         </div>
 
     </div>
 
-</div>
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50">
+
+        <div class="bg-white w-[520px] rounded shadow-2xl overflow-hidden">
+
+            <!-- HEADER -->
+            <div class="flex justify-between items-center px-6 py-4 border-b">
+
+                <h2 class="text-2xl font-bold">
+                    Entrar
+                </h2>
+
+                <button onclick="closeLoginModal()" class="text-2xl text-gray-500 hover:text-black">
+                    ×
+                </button>
+
+            </div>
+
+            <!-- CONTENT -->
+            <div class="p-6">
+
+
+                <div class="my-6 border-t"></div>
+
+                <!-- FORM -->
+                <form method="POST" action="index.php?c=auth&a=doLogin">
+
+                    <!-- EMAIL -->
+                    <div class="mb-4">
+
+                        <label class="block text-sm font-bold mb-2">
+                            Email
+                        </label>
+
+                        <input type="email" name="email" required class="w-full border rounded px-4 py-3">
+
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="mb-4">
+
+                        <label class="block text-sm font-bold mb-2">
+                            Senha
+                        </label>
+
+                        <input type="password" name="password" required class="w-full border rounded px-4 py-3">
+
+                    </div>
+
+                    <!-- REMEMBER -->
+                    <div class="mb-6 flex items-start gap-3">
+
+                        <input type="checkbox" class="mt-1">
+
+                        <div class="text-sm text-gray-600">
+                            Lembrar dados
+                        </div>
+
+                    </div>
+
+                    <!-- SUBMIT -->
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded font-semibold">
+                        Entrar
+                    </button>
+
+                </form>
+
+                <!-- REGISTER -->
+                <div class="mt-8 text-center">
+
+                    <div class="text-gray-500 mb-3">
+                        Ainda não possui conta?
+                    </div>
+
+                    <button onclick="
+                        closeLoginModal();
+                        openRegisterModal();
+                    " class="text-blue-600 font-semibold">
+                        Criar conta
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</body>
+<script>
+
+    /*
+    |--------------------------------------------------------------------------
+    | REGISTER
+    |--------------------------------------------------------------------------
+    */
+
+    function openRegisterModal() {
+
+        const modal =
+            document.getElementById(
+                'registerModal'
+            );
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeRegisterModal() {
+
+        const modal =
+            document.getElementById(
+                'registerModal'
+            );
+
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | LOGIN
+    |--------------------------------------------------------------------------
+    */
+
+    function openLoginModal() {
+
+        const modal =
+            document.getElementById(
+                'loginModal'
+            );
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeLoginModal() {
+
+        const modal =
+            document.getElementById(
+                'loginModal'
+            );
+
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | BACKDROP CLOSE
+    |--------------------------------------------------------------------------
+    */
+
+    document
+        .getElementById('registerModal')
+        .addEventListener(
+            'click',
+            function (e) {
+
+                if (e.target === this) {
+
+                    closeRegisterModal();
+                }
+            }
+        );
+
+    document
+        .getElementById('loginModal')
+        .addEventListener(
+            'click',
+            function (e) {
+
+                if (e.target === this) {
+
+                    closeLoginModal();
+                }
+            }
+        );
+
+</script>
 
 </html>
