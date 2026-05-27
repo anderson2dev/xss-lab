@@ -15,11 +15,13 @@
                 Clube do Hardware
             </a>
 
-            <div>
+            <div class="flex items-center gap-3">
                 <?php if (isAuthenticated()): ?>
-                    <span class="mr-3">
-                        Olá, <?php echo currentUser()['name']; ?>
-                    </span>
+                    <a href="index.php?c=user&a=profile" class="inline-flex items-center gap-2 text-slate-800 hover:opacity-80">
+                        <img src="<?php echo currentUser()['photo'] ?: 'https://i.pravatar.cc/40'; ?>"
+                            class="w-8 h-8 rounded-full object-cover border border-slate-200" alt="Avatar" />
+                        <span class="text-sm leading-none">Olá, <?php echo currentUser()['name']; ?></span>
+                    </a>
 
                     <a href="index.php?c=thread&a=createForm" class="mr-4 font-bold">
                         + Postar
@@ -244,7 +246,8 @@
                         $commentsSide = isset($t['comments']) ? $t['comments'] : array();
                         ?>
 
-                        <a href="index.php?c=thread&a=view&id=<?php echo $t['id']; ?>">
+                        <a href="index.php?c=thread&a=view&id=<?php echo $t['id']; ?>"
+                            class="flex gap-3 px-4 py-4 border-b hover:bg-slate-50">
                             <img src="<?php echo $photo; ?>" class="w-9 h-9 rounded-full object-cover">
 
                             <div class="flex-1 min-w-0">
@@ -296,7 +299,7 @@
 
 
                 <!-- FORM -->
-                <form method="POST" action="index.php?c=auth&a=doRegister">
+                <form method="POST" action="index.php?c=auth&a=doRegister" enctype="multipart/form-data">
 
                     <!-- NAME -->
                     <div class="mb-4">
@@ -335,11 +338,21 @@
                     <div class="mb-4">
 
                         <label class="block text-sm font-bold mb-2">
-                            URL da Foto
+                            Upload da Foto
                         </label>
 
-                        <input type="text" name="photo" placeholder="https://..."
-                            class="w-full border rounded px-4 py-3">
+                        <div class="flex flex-col gap-3 md:flex-row md:items-center">
+                            <div class="flex-1">
+                                <input id="registerPhotoInput" type="file" name="photo" accept="image/*"
+                                    class="w-full border rounded px-4 py-3" onchange="previewRegisterPhoto(event)" />
+                                <p class="text-xs text-slate-500 mt-2">
+                                    Escolha uma imagem para seu perfil.
+                                </p>
+                            </div>
+
+                            <img id="registerPhotoPreview" src="" alt="Pré-visualização"
+                                class="hidden w-24 h-24 rounded-full object-cover border border-slate-200" />
+                        </div>
 
                     </div>
 
@@ -495,6 +508,30 @@
 
         modal.classList.remove('flex');
         modal.classList.add('hidden');
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PHOTO PREVIEW
+    |--------------------------------------------------------------------------
+    */
+
+    function previewRegisterPhoto(event) {
+        const preview = document.getElementById('registerPhotoPreview');
+        const file = event.target.files[0];
+
+        if (!file) {
+            preview.src = '';
+            preview.classList.add('hidden');
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            preview.src = e.target.result;
+            preview.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
     }
 
     /*

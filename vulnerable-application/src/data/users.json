@@ -1,26 +1,26 @@
 [
     {
-        "name": "test",
-        "email": "test@testing.com",
-        "age": "12",
-        "photo": "https:\/\/static.wikia.nocookie.net\/jujutsu-kaisen\/images\/e\/ef\/Satoru_Gojo_%28Anime_2%29.png\/revision\/latest?cb=20250726003655",
+        "name": "anderson",
+        "email": "anderson@aderson",
+        "age": "28",
+        "photo": "uploads\/user_6a0e84b3bc5b94.02230647.jpeg",
         "password": "test123",
-        "id": "6a003c9297127"
+        "id": "6a0e84b3bcab9"
     },
     {
-        "name": "joia",
-        "email": "joia@joinha.com",
-        "age": "12",
-        "photo": "https:\/\/encrypted-tbn0.gstatic.com\/images?q=tbn:ANd9GcQXt1FGWZQ957Sauvj7e3A1mrFqvmfqNjoF6Q&s",
-        "password": "joia",
-        "id": "6a004ba816ed3"
+        "name": "joao",
+        "email": "joao@dasneves",
+        "age": "28",
+        "photo": "",
+        "password": "test123@",
+        "id": "6a0e8a0325d3b"
     },
     {
-        "name": "test",
-        "email": "test@test.com",
-        "age": "12",
+        "name": "atacante",
+        "email": "atacante@domal",
+        "age": "28",
         "photo": "",
         "password": "test123",
-        "id": "6a02556ec8966"
+        "id": "6a0e8e721d8c2"
     }
 ]

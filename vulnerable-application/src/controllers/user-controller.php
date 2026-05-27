@@ -1,7 +1,9 @@
 <?php
-require_once "models/user.php";
+require_once "lib/auth.php";
+require_once "models/users.php";
 
 function profileAction() {
+    requireAuth();
     include "views/profile.php";
 }
 

@@ -8,7 +8,7 @@ class Thread
 
     public function all()
     {
-        return readData($this->file);
+        return readData($this->file) ?? [];
     }
 
     public function find($id)
